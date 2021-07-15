@@ -21,6 +21,13 @@ card_reader = Evdev.new(INGRESS_CARD_READER)
 card_reader.grab
 @log.info "Grabbed card_reader via evdev."
 
+
+usb_only = set_device_type_to_usb
+if usb_only == false
+  @log.error "Could not set PCProxLib device types to USB only!"
+  abort
+end
+
 @log.info "Connecting to reader via SDK..."
 # TODO - need to connect to right reader!
 PCProxLib.usbConnect()

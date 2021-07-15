@@ -11,6 +11,13 @@ require 'ffi'
 #   config.api_key = BUGSNAG_API_KEY
 # end
 
+at_exit do
+  if $!
+    Bugsnag.notify($!)
+  end
+end
+# end Bugsnag config
+
 # We need to talk to the reader
 module PCProxLib
   extend FFI::Library
@@ -19,14 +26,18 @@ module PCProxLib
   attach_function :usbConnect, [], :short
   attach_function :USBDisconnect, [], :short
   attach_function :BeepNow, [:int, :bool], :bool
+  attach_function :SetDevTypeSrch, [:short], :short
 end
 
-at_exit do
-  if $!
-    Bugsnag.notify($!)
+# Only scan USB devices, not serial
+def set_device_type_to_usb
+  rc = PCProxLib.SetDevTypeSrch(0) # 0 = USB only
+  if rc == 1
+    return True
+  else
+      return False
   end
-end
-# end Bugsnag config
+end  
 
 def get_access_list
   until File.exist? ACCESS_LIST
