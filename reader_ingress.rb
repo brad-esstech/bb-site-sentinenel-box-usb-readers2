@@ -22,7 +22,7 @@ card_reader.grab
 # TODO - need to connect to right reader!
 ingress_reader = PCProxLib.usbConnect()
 
-ingress_reader.BeepNow(3, false)
+PCProxLib.BeepNow(3, false)
 
 abort
 
