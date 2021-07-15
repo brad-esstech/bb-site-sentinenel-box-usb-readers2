@@ -147,8 +147,8 @@ end
 def reader_online(reader, direction)
   @log.debug "Two beeps to show we're online! (#{direction} reader (#{reader}))"
   sleep 1.5 if direction == "egress" # so 'reader online' beeps happen separately, otherwise they happen at the same time
-  reader.write("rfid:beep.now=2\n")
-  sleep(1) # need time for the reader buffer to clear or chaos ensues
-  reader.flush_input  
-  sleep(1) # need time for the reader buffer to clear or chaos ensues
+  reader.BeepNow(3, false)
+  #sleep(1) # need time for the reader buffer to clear or chaos ensues
+  #reader.flush_input  
+  #sleep(1) # need time for the reader buffer to clear or chaos ensues
 end  

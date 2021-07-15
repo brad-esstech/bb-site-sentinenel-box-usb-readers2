@@ -7,26 +7,28 @@ require_relative 'worker.rb' # sidekiq workers
 @log = Logger.new('/home/ubuntu/site-sentinel-box-usb-readers/log/ingress.txt', 'daily')
 @log.datetime_format = "%d-%m-%Y %H:%M:%S"
 
-# initial load of access list
-@log.info "Getting access list..."
-@access_list = get_access_list
-
-# initialise port for reading via evdev
-@log.debug "Opening ingress_card_reader (#{INGRESS_CARD_READER})..."
-card_reader = Evdev.new(INGRESS_CARD_READER)
-card_reader.grab
-
 @log.info "-------------------------------------------"
 @log.info "Starting..."
 
-# TODO - need to connect to right reader!
-ingress_reader = PCProxLib.usbConnect()
+# initial load of access list
+@log.info "Getting access list..."
+@access_list = get_access_list
+@log.info "Got access list."
 
-PCProxLib.BeepNow(3, false)
+# initialise port for reading card data via evdev
+@log.debug "Opening ingress_card_reader (#{INGRESS_CARD_READER})..."
+ingress_card_reader = Evdev.new(INGRESS_CARD_READER)
+ingress_card_reader.grab
+@log.info "Grabbed ingress_card_reader via evdev."
+
+@log.info "Connecting to reader via SDK..."
+# TODO - need to connect to right reader!
+PCProxLib.usbConnect()
+@log.info "Connected to reader."
+
+reader_online(PCProxLib, "ingress")
 
 abort
-
-reader_online(card_reader, "ingress")
 
 time_to_quit = false
 
