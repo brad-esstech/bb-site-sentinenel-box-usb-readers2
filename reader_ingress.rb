@@ -58,6 +58,7 @@ until time_to_quit == true
   end
   puts card
   card = 0
+  puts card
 
 
 
