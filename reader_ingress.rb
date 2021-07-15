@@ -60,13 +60,17 @@ until time_to_quit == true
   number_handler.cancel
   enter_handler.cancel
   
-  puts card
-  card = 0
-  puts card
-
-
-
-
+  @log.info "Found card: #{card}..."
+  
+  unless card.empty?
+    if need_access_list_update(@access_list[:modified])
+      @log.debug "Access list on disk is new - refresh..."
+      @access_list = get_access_list
+    else
+      @log.debug "Access list on disk is up to date..."
+    end  
+    verify_card_access(card_reader, card, @access_list[:access_list], "in")
+  end
 
   trap "SIGINT" do
     card_reader.ungrab

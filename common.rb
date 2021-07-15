@@ -66,15 +66,6 @@ def access_denied_beeps
 x = PCProxLib.BeepNow(3, false)
 end  
 
-def get_card(reader)
-  @log.debug "Flushing #{reader} input..."
-  reader.flush_input
-  card = reader.readline("\r").chomp!
-  @log.debug "Card read: #{card}"
-  puts "Card read: #{card}"
-  return card
-end
-
 def access_granted(reader, card, direction)
   @log.debug "Access granted: #{card}"
   puts "ACCESS GRANTED"
@@ -93,18 +84,20 @@ def access_granted(reader, card, direction)
     Process.detach(out_action)
   end
 
-  reader.write("rfid:out.led=2\n")
-  reader.write("rfid:beep.now=101\n")
-  sleep(1)
-  reader.write("rfid:out.led=1\n")
-  sleep(0.1) # need time for the reader buffer to clear or chaos ensues
+#  reader.write("rfid:out.led=2\n")
+#  reader.write("rfid:beep.now=101\n")
+#  sleep(1)
+#  reader.write("rfid:out.led=1\n")
+#  sleep(0.1) # need time for the reader buffer to clear or chaos ensues
+  access_allowed_beeps
 end
 
 def access_denied(reader, card)
   @log.warn "Access denied: #{card}"
   puts "ACCESS DENIED"
-  reader.write("rfid:beep.now=3\n")
-  sleep(0.1) # need time for the reader buffer to clear or chaos ensues
+  # reader.write("rfid:beep.now=3\n")
+  # sleep(0.1) # need time for the reader buffer to clear or chaos ensues
+  access_denied_beeps
 end
 
 def log_access_granted(contractor_id, card, direction)
