@@ -30,7 +30,18 @@ PCProxLib.usbConnect()
 reader_online(PCProxLib, "ingress")
 @log.info "Beeps sent."
 
-abort
+number_keys = (0..9).map{ |i| "KEY_#{i}".to_sym }
+number_handler = card_reader.on(*number_keys) do |state, key|
+  next unless state == 0 # released
+  card = 10*card + key[4].to_i
+end
+
+enter_handler = card_reader.on(:KEY_ENTER) do |state|
+  next unless state == 0 # released
+  read_input = false
+end
+
+
 
 time_to_quit = false
 
@@ -41,9 +52,9 @@ until time_to_quit == true
 
   while read_input
     begin
-      keyboard.handle_event
+      card_reader.handle_event
     rescue Evdev::AwaitEvent
-      Kernel.select([keyboard.event_channel])
+      Kernel.select([card_reader.event_channel])
       retry
     end
   end

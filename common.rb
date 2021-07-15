@@ -66,17 +66,6 @@ def access_denied_beeps
 x = PCProxLib.BeepNow(3, false)
 end  
 
-number_keys = (0..9).map{ |i| "KEY_#{i}".to_sym }
-number_handler = card_reader.on(*number_keys) do |state, key|
-  next unless state == 0 # released
-  card = 10*card + key[4].to_i
-end
-
-enter_handler = card_reader.on(:KEY_ENTER) do |state|
-  next unless state == 0 # released
-  read_input = false
-end
-
 def get_card(reader)
   @log.debug "Flushing #{reader} input..."
   reader.flush_input
