@@ -38,6 +38,7 @@ until time_to_quit == true
   card = 0
 
   number_keys = (0..9).map{ |i| "KEY_#{i}".to_sym }
+  
   number_handler = card_reader.on(*number_keys) do |state, key|
     next unless state == 0 # released
     card = 10*card + key[4].to_i
@@ -56,6 +57,9 @@ until time_to_quit == true
       retry
     end
   end
+  number_handler.cancel
+  enter_handler.cancel
+  
   puts card
   card = 0
   puts card
