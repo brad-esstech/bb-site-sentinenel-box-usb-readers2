@@ -1,0 +1,23 @@
+# site/gate settings
+SALT = "" # Site.find_by(name: "Esstech Head Office").salt
+GATE_ID = "" # pp Site.find_by(name: "Esstech Head Office").gates
+
+# ingress card event
+INGRESS_CARD_READER = "" # eg platform-fd500000.pcie-pci-0000:01:00.0-usb-0:1.3.3:1.0-event-kbd
+
+# egress cart port
+EGRESS_CARD_READER = "" # eg platform-fd500000.pcie-pci-0000:01:00.0-usb-0:1.3.4:1.0-event-kbd
+
+# bugsnag API key
+BUGSNAG_API_KEY = "" #eg a2522b0637a1d55e1c24c31c481333d43-this-is-not-a-valid-key-do-not-use
+
+# -----------------------------------------------
+# DO NOT CHANGE ANYTHING BELOW HERE
+# -----------------------------------------------
+
+ACCESS_LIST = "/home/ubuntu/site-sentinel-box-usb-readers/access_list.txt"
+
+# port settings
+BAUD_RATE = 9600
+DATA_BITS = 8
+STOP_BITS = 1

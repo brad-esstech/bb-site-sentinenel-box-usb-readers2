@@ -1,0 +1,4 @@
+# Uses BCM pins, not BOARD pins
+
+ingress_pin = xx # eg 26, depends on relay board
+egress_pin = xx # eg 20, depends on relay board
