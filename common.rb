@@ -7,9 +7,9 @@ require 'evdev'
 require 'ffi'
 
 # Bugsnag config
-Bugsnag.configure do |config|
-  config.api_key = BUGSNAG_API_KEY
-end
+# Bugsnag.configure do |config|
+#   config.api_key = BUGSNAG_API_KEY
+# end
 
 # We need to talk to the reader
 module PCProxLib
