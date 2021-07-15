@@ -66,17 +66,16 @@ def access_denied_beeps
 x = PCProxLib.BeepNow(3, false)
 end  
 
-# Stuff to read card
-# number_keys = (0..9).map{ |i| "KEY_#{i}".to_sym }
-# number_handler = keyboard.on(*number_keys) do |state, key|
-#   next unless state == 0 # released
-#   uid = 10*uid + key[4].to_i
-# end
+number_keys = (0..9).map{ |i| "KEY_#{i}".to_sym }
+number_handler = keyboard.on(*number_keys) do |state, key|
+  next unless state == 0 # released
+  card = 10*card + key[4].to_i
+end
 
-# enter_handler = keyboard.on(:KEY_ENTER) do |state|
-#   next unless state == 0 # released
-#   read_input = false
-# end
+enter_handler = keyboard.on(:KEY_ENTER) do |state|
+  next unless state == 0 # released
+  read_input = false
+end
 
 def get_card(reader)
   @log.debug "Flushing #{reader} input..."
@@ -145,10 +144,6 @@ def verify_card_access(reader, card, access_list, direction)
 end
 
 def reader_online(reader, direction)
-  @log.debug "Two beeps to show we're online! (#{direction} reader (#{reader}))"
   sleep 1.5 if direction == "egress" # so 'reader online' beeps happen separately, otherwise they happen at the same time
   reader.BeepNow(2, false)
-  #sleep(1) # need time for the reader buffer to clear or chaos ensues
-  #reader.flush_input  
-  #sleep(1) # need time for the reader buffer to clear or chaos ensues
 end  

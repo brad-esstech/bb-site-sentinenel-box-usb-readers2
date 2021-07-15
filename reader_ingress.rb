@@ -26,26 +26,37 @@ ingress_card_reader.grab
 PCProxLib.usbConnect()
 @log.info "Connected to reader."
 
+@log.info "Sending two beeps to show reader is online..."
 reader_online(PCProxLib, "ingress")
+@log.info "Beeps sent."
 
 abort
 
 time_to_quit = false
 
 until time_to_quit == true
-  card = get_card(card_reader).to_s
-  unless card.empty?
-    if need_access_list_update(@access_list[:modified])
-      @log.debug "Access list on disk is new - refresh..."
-      @access_list = get_access_list
-    else
-      @log.debug "Access list on disk is up to date..."
-    end  
-    verify_card_access(card_reader, card, @access_list[:access_list], "in")
+
+  read_input = true
+  uid = 0
+
+  while read_input
+    begin
+      keyboard.handle_event
+    rescue Evdev::AwaitEvent
+      Kernel.select([keyboard.event_channel])
+      retry
+    end
   end
+  puts card
+
+
+
+
+
 
   trap "SIGINT" do
-    card_reader.close
+    ingress_card_reader.ungrab
+    PCProxLib.USBDisconnect() # disconnect all USB readers
     exit
   end
 end
