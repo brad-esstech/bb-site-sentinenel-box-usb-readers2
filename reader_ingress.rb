@@ -62,7 +62,7 @@ until time_to_quit == true
   
   @log.info "Found card: #{card}..."
   
-  unless card.empty?
+  unless card.to_s.empty?
     if need_access_list_update(@access_list[:modified])
       @log.debug "Access list on disk is new - refresh..."
       @access_list = get_access_list
