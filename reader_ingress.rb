@@ -16,10 +16,10 @@ require_relative 'worker.rb' # sidekiq workers
 @log.info "Got access list."
 
 # initialise port for reading card data via evdev
-@log.debug "Opening ingress_card_reader (#{INGRESS_CARD_READER})..."
-ingress_card_reader = Evdev.new(INGRESS_CARD_READER)
-ingress_card_reader.grab
-@log.info "Grabbed ingress_card_reader via evdev."
+@log.debug "Opening card_reader (#{INGRESS_CARD_READER})..."
+card_reader = Evdev.new(INGRESS_CARD_READER)
+card_reader.grab
+@log.info "Grabbed card_reader via evdev."
 
 @log.info "Connecting to reader via SDK..."
 # TODO - need to connect to right reader!
@@ -55,7 +55,7 @@ until time_to_quit == true
 
 
   trap "SIGINT" do
-    ingress_card_reader.ungrab
+    card_reader.ungrab
     PCProxLib.USBDisconnect() # disconnect all USB readers
     exit
   end
