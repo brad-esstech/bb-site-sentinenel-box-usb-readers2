@@ -33,9 +33,9 @@ end
 def set_device_type_to_usb
   rc = PCProxLib.SetDevTypeSrch(0) # 0 = USB only
   if rc == 1
-    return True
+    return true
   else
-      return False
+      return false
   end
 end  
 
