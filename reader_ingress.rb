@@ -48,7 +48,7 @@ time_to_quit = false
 until time_to_quit == true
 
   read_input = true
-  uid = 0
+  card = 0
 
   while read_input
     begin
