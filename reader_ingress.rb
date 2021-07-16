@@ -32,7 +32,7 @@ end
 @log.info "Searching for reader with ESN of #{INGRESS_CARD_READER_ESN}..."
 ingress_reader_id = find_device(INGRESS_CARD_READER_ESN)
 
-if ingress_reader_id == null
+if ingress_reader_id == nil
   @log.error "Couldn't find reader with ESN of #{INGRESS_CARD_READER_ESN}!"
   abort
 end
