@@ -39,7 +39,6 @@ end
 
 @log.info "Reader ##{ingress_reader_id} has an ESN of #{INGRESS_CARD_READER_ESN}!"
 
-# TODO - need to connect to right reader!
 set_active_device(ingress_reader_id)
 @log.info "Connected to reader."
 
