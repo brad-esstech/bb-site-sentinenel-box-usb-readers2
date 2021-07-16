@@ -83,10 +83,10 @@ def list_all_devices
     0.upto(number_of_devices-1) do |device|
       puts "Connecting to device #{device}..."
       set_active_device(device)
-      puts "Part number: #{get_part_number.inspect}"
-      puts "VID:PID Product name: #{get_vid_pid_vendor_name.inspect}"
-      puts "LUID: #{get_luid.inspect}"
-      puts "ESN: #{get_esn.inspect}"
+      puts "Part number: #{get_part_number}"
+      # puts "VID:PID Product name: #{get_vid_pid_vendor_name}"
+      # puts "LUID: #{get_luid}"
+      puts "ESN: #{get_esn}"
     end
   else
     puts "Didn't find any devices! :("
