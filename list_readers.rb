@@ -71,11 +71,11 @@ end
 list_all_devices
 
 abort
-    print ("%s\t\t\t%s\t\t\t\t\t%s\n" % ("PartNumber","Vid:Pid" ,"LUID"))
-    nbOfDevices = getDevCnt()
-    for i in range(0,nbOfDevices):
-        if setActiveDev(i) == True:
-            print ("%s\t\t\t%s\t\t\t%d" % (getPartNumber(),getVidPidVendorName(),
-            getLUID()))
-    usbDisconnect()
-    print ("\n")
+#     print ("%s\t\t\t%s\t\t\t\t\t%s\n" % ("PartNumber","Vid:Pid" ,"LUID"))
+#     nbOfDevices = getDevCnt()
+#     for i in range(0,nbOfDevices):
+#         if setActiveDev(i) == True:
+#             print ("%s\t\t\t%s\t\t\t%d" % (getPartNumber(),getVidPidVendorName(),
+#             getLUID()))
+#     usbDisconnect()
+#     print ("\n")
