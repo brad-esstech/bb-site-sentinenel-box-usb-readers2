@@ -70,6 +70,12 @@ def get_devices_count
   return number_of_devices
 end
 
+def get_esn
+  # returns a string that will contains the ESN from the reader
+  esn = PCProxLib.getESN()
+  return esn
+end
+
 def get_part_number
   # returns the part number of active device
   # pcproxlib.getPartNumberString.restype = ctypes.POINTER(ctypes.c_char)
