@@ -37,7 +37,7 @@ def set_device_type_to_usb
   else
       return false
   end
-end  
+end
 
 def get_access_list
   until File.exist? ACCESS_LIST
