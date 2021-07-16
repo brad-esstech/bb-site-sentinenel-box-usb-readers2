@@ -69,6 +69,16 @@ def get_devices_count
   return number_of_devices
 end
 
+def get_part_number
+  # returns the part number of active device
+  # pcproxlib.getPartNumberString.restype = ctypes.POINTER(ctypes.c_char)
+  part_number = PCProxLib.getPartNumberString()
+  # if partNb_p == None:
+  #     return None;
+  # else:
+  #  return ctypes.string_at(partNb_p).decode('utf-8')
+  return part_number
+end
 
 
 def find_device(esn)
