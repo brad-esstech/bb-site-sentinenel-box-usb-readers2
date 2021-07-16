@@ -29,6 +29,7 @@ module PCProxLib
   attach_function :SetDevTypeSrch, [:short], :short
   attach_function :GetDevCnt, [], :short
   attach_function :SetActDev, [:short], :short
+  attach_function :getPartNumberString, [], :string
   attach_function :getESN, [], :string  
 end
 
