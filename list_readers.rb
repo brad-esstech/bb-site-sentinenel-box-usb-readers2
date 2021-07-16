@@ -1,3 +1,5 @@
+require 'ffi'
+
 module PCProxLib
   extend FFI::Library
   ffi_lib File.expand_path('lib/32/libhidapi-hidraw.so.0')
