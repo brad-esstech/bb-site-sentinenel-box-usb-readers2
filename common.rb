@@ -87,59 +87,31 @@ def get_part_number
   return part_number
 end
 
-
 def find_device(esn)
   connect = usb_connect
   if connect == false
-    puts "Error: couldn't connect to any card readers. Aborting."
+    @log.error "Error: couldn't connect to any card readers. Aborting."
     abort
   end
   number_of_devices = get_devices_count
   if number_of_devices > 0
-    puts "Found #{number_of_devices} devices!"
+    @log.info "Found #{number_of_devices} devices!"
     0.upto(number_of_devices-1) do |device|
-      puts "Connecting to device #{device}..."
+      @log.info "Connecting to device #{device}..."
       set_active_device(device)
-      puts "Part number: #{get_part_number}"
+      @log.info "Part number: #{get_part_number}"
       this_esn = get_esn
-      puts "ESN: #{this_esn}"
+      @log.info "ESN: #{this_esn}"
       if this_esn == esn
         return device
       end
-      puts "-----------------------------------------------"
+      @log.info "-----------------------------------------------"
     end
   else
-    puts "Didn't find any devices! :("
+    @log.info "Didn't find any devices! :("
     return nil
   end
 end
-
-
-
-def list_all_devices
-  connect = usb_connect
-  if connect == false
-    puts "Error: couldn't connect to any card readers. Aborting."
-    abort
-  end
-  number_of_devices = get_devices_count
-  if number_of_devices > 0
-    puts "Found #{number_of_devices} devices!"
-    0.upto(number_of_devices-1) do |device|
-      puts "Connecting to device #{device}..."
-      set_active_device(device)
-      puts "Part number: #{get_part_number}"
-      # puts "VID:PID Product name: #{get_vid_pid_vendor_name}"
-      # puts "LUID: #{get_luid}"
-      puts "ESN: #{get_esn}"
-      puts "-----------------------------------------------"
-    end
-  else
-    puts "Didn't find any devices! :("
-  end
-end
-
-
 
 
 
