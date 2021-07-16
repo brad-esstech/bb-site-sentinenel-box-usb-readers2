@@ -21,7 +21,6 @@ card_reader = Evdev.new(INGRESS_CARD_READER)
 card_reader.grab
 @log.info "Grabbed card_reader via evdev."
 
-
 usb_only = set_device_type_to_usb
 if usb_only == false
   @log.error "Could not set PCProxLib device types to USB only!"
@@ -29,8 +28,19 @@ if usb_only == false
 end
 
 @log.info "Connecting to reader via SDK..."
+
+@log.info "Searching for reader with ESN of #{INGRESS_CARD_READER_ESN}..."
+ingress_reader_id = find_device(INGRESS_CARD_READER_ESN)
+
+if ingress_reader_id == null
+  @log.error "Couldn't find reader with ESN of #{INGRESS_CARD_READER_ESN}!"
+  abort
+end
+
+@log.info "Reader ##{ingress_reader_id} has an ESN of #{INGRESS_CARD_READER_ESN}!"
+
 # TODO - need to connect to right reader!
-PCProxLib.usbConnect()
+PCProxLib.usbConnect(ingress_reader_id)
 @log.info "Connected to reader."
 
 @log.info "Sending two beeps to show reader is online..."

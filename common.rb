@@ -27,6 +27,9 @@ module PCProxLib
   attach_function :USBDisconnect, [], :short
   attach_function :BeepNow, [:int, :bool], :bool
   attach_function :SetDevTypeSrch, [:short], :short
+  attach_function :GetDevCnt, [], :short
+  attach_function :SetActDev, [:short], :short
+  attach_function :getESN, [], :string  
 end
 
 # Only scan USB devices, not serial
@@ -38,6 +41,65 @@ def set_device_type_to_usb
       return false
   end
 end
+
+def get_devices_count
+  # returns the total number of connected rfideas readers.
+  number_of_devices = PCProxLib.GetDevCnt()
+  return number_of_devices
+end
+
+
+
+def find_device(esn)
+  number_of_devices = get_devices_count
+  if number_of_devices > 0
+    puts "Found #{number_of_devices} devices!"
+    0.upto(number_of_devices-1) do |device|
+      puts "Connecting to device #{device}..."
+      set_active_device(device)
+      puts "Part number: #{get_part_number}"
+      this_esn = get_esn
+      puts "ESN: #{this_esn}"
+      if this_esn == esn
+        return device
+      end
+      puts "-----------------------------------------------"
+    end
+  else
+    puts "Didn't find any devices! :("
+    return null
+  end
+end
+
+
+
+def list_all_devices
+  connect = usb_connect
+  if connect == false
+    puts "Error: couldn't connect to any card readers. Aborting."
+    abort
+  end
+  number_of_devices = get_devices_count
+  if number_of_devices > 0
+    puts "Found #{number_of_devices} devices!"
+    0.upto(number_of_devices-1) do |device|
+      puts "Connecting to device #{device}..."
+      set_active_device(device)
+      puts "Part number: #{get_part_number}"
+      # puts "VID:PID Product name: #{get_vid_pid_vendor_name}"
+      # puts "LUID: #{get_luid}"
+      puts "ESN: #{get_esn}"
+      puts "-----------------------------------------------"
+    end
+  else
+    puts "Didn't find any devices! :("
+  end
+end
+
+
+
+
+
 
 def get_access_list
   until File.exist? ACCESS_LIST
