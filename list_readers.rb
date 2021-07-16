@@ -10,6 +10,7 @@ module PCProxLib
   attach_function :GetDevCnt, [], :short
   attach_function :SetActDev, [:short], :short
   attach_function :getPartNumberString, [], :string
+  attach_function :GetVidPidVendorName, [], :string
   attach_function :GetLUID, [], :string
 end
 
