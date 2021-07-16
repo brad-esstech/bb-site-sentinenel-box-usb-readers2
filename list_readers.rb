@@ -1,4 +1,5 @@
 require 'ffi'
+require 'mail'
 
 module PCProxLib
   extend FFI::Library
@@ -87,7 +88,7 @@ def list_all_devices
       puts "VID:PID Product name: #{get_vid_pid_vendor_name}"
       puts "LUID: #{get_luid}"
       puts "ESN: #{get_esn}"
-      puts "ESN: #{get_esn.decode('utf-8')}"
+      puts "ESN: #{Mail::Encodings.value_decode(get_esn)}"
     end
   else
     puts "Didn't find any devices! :("
