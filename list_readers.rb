@@ -78,6 +78,7 @@ def list_all_devices
     abort
   end
   number_of_devices = get_devices_count
+  puts "Number of devices: #{number_of_devices}"
   if number_of_devices > 0
     puts "Found #{number_of_devices} devices!"
     0.upto(number_of_devices-1) do |device|
