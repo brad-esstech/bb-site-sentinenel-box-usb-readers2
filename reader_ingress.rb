@@ -40,7 +40,7 @@ end
 @log.info "Reader ##{ingress_reader_id} has an ESN of #{INGRESS_CARD_READER_ESN}!"
 
 # TODO - need to connect to right reader!
-PCProxLib.set_active_device(ingress_reader_id)
+set_active_device(ingress_reader_id)
 @log.info "Connected to reader."
 
 @log.info "Sending two beeps to show reader is online..."
