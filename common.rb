@@ -42,6 +42,17 @@ def set_device_type_to_usb
   end
 end
 
+def usb_connect
+  # opens connection to all rfideas readers/devices
+  # returns true in case success, false otherwise
+  rc = PCProxLib.usbConnect()
+  if rc == 1
+    return true
+  else
+    return false
+  end
+end
+
 def get_devices_count
   # returns the total number of connected rfideas readers.
   number_of_devices = PCProxLib.GetDevCnt()
@@ -51,6 +62,11 @@ end
 
 
 def find_device(esn)
+  connect = usb_connect
+  if connect == false
+    puts "Error: couldn't connect to any card readers. Aborting."
+    abort
+  end
   number_of_devices = get_devices_count
   if number_of_devices > 0
     puts "Found #{number_of_devices} devices!"
