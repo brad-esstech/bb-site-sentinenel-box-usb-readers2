@@ -85,7 +85,7 @@ until time_to_quit == true
     else
       @log.debug "Access list on disk is up to date..."
     end  
-    verify_card_access(card_reader, card, @access_list[:access_list], "in")
+    verify_card_access(card_reader, card, @access_list[:access_list], "out")
   end
 
   trap "SIGINT" do
