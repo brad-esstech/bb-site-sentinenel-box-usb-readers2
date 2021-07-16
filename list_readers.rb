@@ -73,7 +73,7 @@ def list_all_devices
   number_of_devices = get_devices_count
   if number_of_devices > 0
     puts "Found #{number_of_devices} devices!"
-    0.upto(number_of_devices) do |device|
+    1.upto(number_of_devices) do |device|
       puts "Connecting to device #{device}..."
       set_active_device(device)
       puts "Part number: #{get_part_number}"
