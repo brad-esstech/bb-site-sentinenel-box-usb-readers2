@@ -16,8 +16,8 @@ require_relative 'worker.rb' # sidekiq workers
 @log.info "Got access list."
 
 # initialise port for reading card data via evdev
-@log.debug "Opening card_reader (#{INGRESS_CARD_READER})..."
-card_reader = Evdev.new(INGRESS_CARD_READER)
+@log.debug "Opening card_reader (#{INGRESS_CARD_READER_INPUT_DEVICE})..."
+card_reader = Evdev.new(INGRESS_CARD_READER_INPUT_DEVICE)
 card_reader.grab
 @log.info "Grabbed card_reader via evdev."
 
