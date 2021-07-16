@@ -67,7 +67,7 @@ def find_device(esn)
     end
   else
     puts "Didn't find any devices! :("
-    return null
+    return nil
   end
 end
 
