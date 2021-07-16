@@ -10,7 +10,7 @@ module PCProxLib
   attach_function :GetDevCnt, [], :short
   attach_function :SetActDev, [:short], :short
   attach_function :getPartNumberString, [], :string
-
+  attach_function :GetLUID, [], :string
 end
 
 def get_devices_count
@@ -51,6 +51,18 @@ def get_part_number
   return part_number
 end
 
+def get_vid_pid_vendor_name
+  # returns the VID PID and product name in following format - <VID>:<PID> <product name>
+  vid_pid = PCProxLib.GetVidPidVendorName()
+  return vid_pid
+end
+
+def get_luid
+  # returns the LUID of active device/Reader
+  luid = PCProxLib.GetLUID()
+  return luid
+end
+
 def list_all_devices
   connect = usb_connect
   if connect == false
@@ -64,6 +76,8 @@ def list_all_devices
       puts "Connecting to device #{device}..."
       set_active_device(device)
       puts "Part number: #{get_part_number}"
+      puts "VID:PID Product name: #{get_vid_pid_vendor_name}"
+      puts "LUID: #{get_luid}"
     end
   else
     puts "Didn't find any devices! :("
