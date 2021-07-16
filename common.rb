@@ -42,6 +42,16 @@ def set_device_type_to_usb
   end
 end
 
+def set_active_device(device)
+  # returns true if able to set active device, otherwise false
+  rc = PCProxLib.SetActDev(device)
+  if rc == 1
+    return true
+  else
+    return false
+  end
+end
+
 def usb_connect
   # opens connection to all rfideas readers/devices
   # returns true in case success, false otherwise
