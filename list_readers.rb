@@ -12,6 +12,7 @@ module PCProxLib
   attach_function :getPartNumberString, [], :string
   attach_function :GetVidPidVendorName, [], :string
   attach_function :GetLUID, [], :short
+  attach_function :getESN, [], :string
 end
 
 def get_devices_count
@@ -64,6 +65,12 @@ def get_luid
   return luid
 end
 
+def get_esn
+  # returns a string that will contains the ESN from the reader
+  esn = PCProxLib.getESN()
+  return esn
+end
+
 def list_all_devices
   connect = usb_connect
   if connect == false
@@ -79,6 +86,7 @@ def list_all_devices
       puts "Part number: #{get_part_number}"
       puts "VID:PID Product name: #{get_vid_pid_vendor_name}"
       puts "LUID: #{get_luid}"
+      puts "ESN: #{get_esn}"
     end
   else
     puts "Didn't find any devices! :("
@@ -87,12 +95,3 @@ end
 
 list_all_devices
 
-abort
-#     print ("%s\t\t\t%s\t\t\t\t\t%s\n" % ("PartNumber","Vid:Pid" ,"LUID"))
-#     nbOfDevices = getDevCnt()
-#     for i in range(0,nbOfDevices):
-#         if setActiveDev(i) == True:
-#             print ("%s\t\t\t%s\t\t\t%d" % (getPartNumber(),getVidPidVendorName(),
-#             getLUID()))
-#     usbDisconnect()
-#     print ("\n")
