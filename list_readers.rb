@@ -11,7 +11,7 @@ module PCProxLib
   attach_function :SetActDev, [:short], :short
   attach_function :getPartNumberString, [], :string
   attach_function :GetVidPidVendorName, [], :string
-  attach_function :GetLUID, [], :string
+  attach_function :GetLUID, [], :short
 end
 
 def get_devices_count
