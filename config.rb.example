@@ -2,8 +2,15 @@
 SALT = "" # Site.find_by(name: "Esstech Head Office").salt
 GATE_ID = "" # pp Site.find_by(name: "Esstech Head Office").gates
 
-# ingress card event
-INGRESS_CARD_READER = "" # eg platform-fd500000.pcie-pci-0000:01:00.0-usb-0:1.3.3:1.0-event-kbd
+# ingress card 'keyboard' path
+# get by: ls /dev/input/by-path/
+# eg platform-fd500000.pcie-pci-0000:01:00.0-usb-0:1.3.2:1.0-event-kbd
+INGRESS_CARD_READER_INPUT_DEVICE = ""
+
+# ingress card ESN (serial number)
+# get by running bundle exec ruby list_readers.rb
+# eg 
+INGRESS_CARD_READER_ESN = "" # eg 51C0FCDA11EA6641918A119540064C54
 
 # egress cart port
 EGRESS_CARD_READER = "" # eg platform-fd500000.pcie-pci-0000:01:00.0-usb-0:1.3.4:1.0-event-kbd

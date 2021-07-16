@@ -87,6 +87,7 @@ def list_all_devices
       # puts "VID:PID Product name: #{get_vid_pid_vendor_name}"
       # puts "LUID: #{get_luid}"
       puts "ESN: #{get_esn}"
+      puts "-----------------------------------------------"
     end
   else
     puts "Didn't find any devices! :("
