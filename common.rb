@@ -21,7 +21,7 @@ end
 # We need to talk to the reader
 module PCProxLib
   extend FFI::Library
-  ffi_lib File.expand_path('lib/32/libhidapi-hidraw.so.0')
+  ffi_lib File.expand_path('lib/32/libhidapi-hidraw.so')
   ffi_lib File.expand_path('lib/32/libpcProxAPI.so')
   attach_function :usbConnect, [], :short
   attach_function :USBDisconnect, [], :short
