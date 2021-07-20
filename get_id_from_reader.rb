@@ -52,9 +52,10 @@ bytes_to_read.times do |i|
   card_number = tmp + card_number
 end
 
-if bits_read = 32
+puts "Card number as hex: #{card_number}"
+
+if bits_read == 32
   # regular swipe card, need to do some magic to get the actual number
-  # puts "Card number as hex: #{card_number}"
   card_number_as_int = Integer("0x#{card_number}")
 else
   # no magic needed, just strip off any leading zeros
