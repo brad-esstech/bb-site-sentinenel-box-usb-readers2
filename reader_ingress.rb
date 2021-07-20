@@ -44,7 +44,7 @@ time_to_quit = false
 
 until time_to_quit == true
   card = read_card
-  if card <> 0
+  if card != 0
     @log.info "Found card: #{card}..."
     unless card.to_s.empty?
       if need_access_list_update(@access_list[:modified])
