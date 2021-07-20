@@ -225,8 +225,6 @@ end
 def access_denied(card)
   @log.warn "Access denied: #{card}"
   puts "ACCESS DENIED"
-  # reader.write("rfid:beep.now=3\n")
-  # sleep(0.1) # need time for the reader buffer to clear or chaos ensues
   access_denied_beeps
 end
 
@@ -250,7 +248,7 @@ def verify_card_access(card, access_list, direction)
     access_granted(reader, encrypted_card, direction)
     log_access_granted(contractor["contractor_id"], card, direction)    
   else
-    access_denied(reader, encrypted_card)
+    access_denied(encrypted_card)
     log_access_denied(card, direction)    
   end
 end
