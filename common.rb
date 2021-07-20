@@ -154,7 +154,7 @@ def read_card
     # regular swipe card, need to do some magic to get the actual number
     card_number_as_int = Integer("0x#{card_number}")
     return card_number_as_int
-  else if bits_read == 40
+  elsif bits_read == 40
     # mobile app scan via BLUE
     # no magic needed, just strip off any leading zeros
     card_number_as_int = card_number.sub(/^0*/, '')
