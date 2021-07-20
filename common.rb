@@ -245,7 +245,7 @@ def verify_card_access(card, access_list, direction)
   
   contractor = access_list.find { |h| h['token'] == encrypted_card }
   if not contractor.nil?
-    access_granted(reader, encrypted_card, direction)
+    access_granted(encrypted_card, direction)
     log_access_granted(contractor["contractor_id"], card, direction)    
   else
     access_denied(encrypted_card)
