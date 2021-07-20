@@ -55,7 +55,7 @@ end
 # hex representation of the card number
 puts "Card number as hex: #{card_number}"
 
-card_number_as_int = Integer("0x#{card_number}
+card_number_as_int = Integer("0x#{card_number}")
 puts "Card number as int: #{card_number_as_int}"
 
 PCProxLib.USBDisconnect()
