@@ -113,8 +113,55 @@ def find_device(esn)
   end
 end
 
-
-
+def read_card
+  
+  card_number = ""
+  
+  # Check if GetQueuedID is available for this reader
+  get_queued_id_available = PCProxLib.GetQueuedID(1, 0)
+  
+  if get_queued_id_available == false
+    abort("GetQueuedID is not available.")
+  end
+  
+  # index 32 returns the number of bits read
+  bits_read = PCProxLib.GetQueuedID_index(32)
+  
+  puts "Bits read: #{bits_read}"
+  
+  # calculate bytes to read
+  bytes_to_read = (bits_read + 7) / 8
+  
+  # read a minimum of at least 8 bytes
+  bytes_to_read = 8 if bytes_to_read < 8
+  
+  bytes_to_read.times do |i|
+    
+    # get the card number chunk from index i
+    tmp = PCProxLib.GetQueuedID_index(i)
+    
+    # convert the card number chunk to hex
+    tmp = tmp.to_s(16)
+    
+    # pad the hex value with leading zeros, if needed
+    tmp = tmp.rjust(2, '0')
+    
+    # add the hex value to the beginning of the card number string
+    card_number = tmp + card_number
+  end
+  
+  if bits_read == 32
+    # regular swipe card, need to do some magic to get the actual number
+    card_number_as_int = Integer("0x#{card_number}")
+    return card_number_as_int
+  else
+    # no magic needed, just strip off any leading zeros
+    card_number_as_int = card_number.sub(/^0*/, '')
+    return card_number_as_int
+  else
+    return 0
+  end  
+end
 
 def get_access_list
   until File.exist? ACCESS_LIST
@@ -171,12 +218,6 @@ def access_granted(reader, card, direction)
     out_action = fork { exec("python3 /home/ubuntu/site-sentinel-box-usb-readers/solenoid_egress.py") }  
     Process.detach(out_action)
   end
-
-#  reader.write("rfid:out.led=2\n")
-#  reader.write("rfid:beep.now=101\n")
-#  sleep(1)
-#  reader.write("rfid:out.led=1\n")
-#  sleep(0.1) # need time for the reader buffer to clear or chaos ensues
   access_allowed_beeps
 end
 

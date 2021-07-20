@@ -52,16 +52,16 @@ bytes_to_read.times do |i|
   card_number = tmp + card_number
 end
 
-puts "Card number as hex: #{card_number}"
-
 if bits_read == 32
   # regular swipe card, need to do some magic to get the actual number
   card_number_as_int = Integer("0x#{card_number}")
+  return card_number_as_int
 else
   # no magic needed, just strip off any leading zeros
   card_number_as_int = card_number.sub(/^0*/, '')
+  return card_number_as_int
+else
+  return 0
 end
-
-puts "Card number as int: #{card_number_as_int}"
 
 PCProxLib.USBDisconnect()
