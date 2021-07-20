@@ -118,7 +118,7 @@ end
 def read_card
   
   card_number = ""
-  
+
   # Check if GetQueuedID is available for this reader
   get_queued_id_available = PCProxLib.GetQueuedID(1, 0)
   
@@ -128,17 +128,15 @@ def read_card
   
   # index 32 returns the number of bits read
   bits_read = PCProxLib.GetQueuedID_index(32)
-  
-  puts "Bits read: #{bits_read}"
-  
+
   # calculate bytes to read
   bytes_to_read = (bits_read + 7) / 8
-  
+
   # read a minimum of at least 8 bytes
   bytes_to_read = 8 if bytes_to_read < 8
-  
+
   bytes_to_read.times do |i|
-    
+
     # get the card number chunk from index i
     tmp = PCProxLib.GetQueuedID_index(i)
     
@@ -204,7 +202,7 @@ def access_denied_beeps
 x = PCProxLib.BeepNow(3, false)
 end  
 
-def access_granted(reader, card, direction)
+def access_granted(card, direction)
   @log.debug "Access granted: #{card}"
   puts "ACCESS GRANTED"
   
@@ -224,7 +222,7 @@ def access_granted(reader, card, direction)
   access_allowed_beeps
 end
 
-def access_denied(reader, card)
+def access_denied(card)
   @log.warn "Access denied: #{card}"
   puts "ACCESS DENIED"
   # reader.write("rfid:beep.now=3\n")
@@ -240,7 +238,7 @@ def log_access_denied(card, direction)
   AccessDeniedWorker.perform_async(card, direction, Time.now, GATE_ID)
 end
 
-def verify_card_access(reader, card, access_list, direction)
+def verify_card_access(card, access_list, direction)
   puts "VERIFYING..."
   @log.debug "Verifying card access: #{card}"
   encrypted_card = BCrypt::Engine.hash_secret(card, SALT)

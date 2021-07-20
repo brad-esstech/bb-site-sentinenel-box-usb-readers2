@@ -44,6 +44,7 @@ time_to_quit = false
 
 until time_to_quit == true
   card = read_card
+  sleep 0.25
   if card != 0
     @log.info "Found card: #{card}..."
     unless card.to_s.empty?
@@ -53,7 +54,7 @@ until time_to_quit == true
       else
         @log.debug "Access list on disk is up to date..."
       end  
-      verify_card_access(card_reader, card, @access_list[:access_list], "in")
+      verify_card_access(card, @access_list[:access_list], "in")
     end
   end
 
