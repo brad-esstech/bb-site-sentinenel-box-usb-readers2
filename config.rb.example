@@ -10,28 +10,16 @@ SALT = ""
 GATE_ID = ""
 
 # -----------------------------------------------
-# Ingress card reader settings
-# -----------------------------------------------
-# ingress card 'keyboard' path
-# get by: ls /dev/input/by-path/
-# eg /dev/input/by-path/platform-fd500000.pcie-pci-0000:01:00.0-usb-0:1.3.2:1.0-event-kbd
-
-INGRESS_CARD_READER_INPUT_DEVICE = ""
-
 # ingress card reader ESN (serial number)
+# -----------------------------------------------
 # get by running bundle exec ruby list_readers.rb
 # eg 51C0FCDA11EA6641918A119540064C54
 
 INGRESS_CARD_READER_ESN = ""
 
 # -----------------------------------------------
-# Egress card reader settings
-# -----------------------------------------------
-# egress cart port
-
-EGRESS_CARD_READER_INPUT_DEVICE = ""
-
 # egress card reader ESN (serial number)
+# -----------------------------------------------
 
 EGRESS_CARD_READER_ESN = ""
 
