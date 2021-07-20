@@ -30,7 +30,9 @@ module PCProxLib
   attach_function :GetDevCnt, [], :short
   attach_function :SetActDev, [:short], :short
   attach_function :getPartNumberString, [], :string
-  attach_function :getESN, [], :string  
+  attach_function :getESN, [], :string
+  attach_function :GetQueuedID, [:short, :short], :short
+  attach_function :GetQueuedID_index, [:short], :long  
 end
 
 # Only scan USB devices, not serial
