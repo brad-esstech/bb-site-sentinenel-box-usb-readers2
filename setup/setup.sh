@@ -1,7 +1,7 @@
 #!/bin/bash
 
 echo "Upgrading all the things..."
-sudo apt-get update && sudo apt-get -y upgrade
+sudo apt-get -y update && sudo apt-get -y upgrade
 
 echo "Installing required libraries..."
 sudo apt-get install -y ruby-bundler build-essential ruby-dev libevdev-dev libevdev-tools libudev0 python3-pip python3-rpi.gpio redis-server monit
