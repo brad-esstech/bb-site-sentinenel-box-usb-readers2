@@ -32,7 +32,7 @@ module PCProxLib
   attach_function :getPartNumberString, [], :string
   attach_function :getESN, [], :string
   attach_function :GetQueuedID, [:short, :short], :short
-  attach_function :GetQueuedID_index, [:short], :long  
+  attach_function :GetQueuedID_index, [:short], :long
 end
 
 # Only scan USB devices, not serial
@@ -116,18 +116,20 @@ def find_device(esn)
 end
 
 def read_card
-  
+
   card_number = ""
 
   # Check if GetQueuedID is available for this reader
   get_queued_id_available = PCProxLib.GetQueuedID(1, 0)
-  
+
   if get_queued_id_available == false
     abort("GetQueuedID is not available.")
   end
-  
+
   # index 32 returns the number of bits read
   bits_read = PCProxLib.GetQueuedID_index(32)
+
+  # @log.debug "Bits read: #{bits_read}"
 
   # calculate bytes to read
   bytes_to_read = (bits_read + 7) / 8
@@ -139,29 +141,30 @@ def read_card
 
     # get the card number chunk from index i
     tmp = PCProxLib.GetQueuedID_index(i)
-    
+
     # convert the card number chunk to hex
     tmp = tmp.to_s(16)
-    
+
     # pad the hex value with leading zeros, if needed
     tmp = tmp.rjust(2, '0')
-    
+
     # add the hex value to the beginning of the card number string
     card_number = tmp + card_number
   end
-  
+
   if bits_read == 32
     # regular swipe card, need to do some magic to get the actual number
     card_number_as_int = Integer("0x#{card_number}")
     return card_number_as_int
-  elsif bits_read == 40
-    # mobile app scan via BLUE
+  elsif bits_read >= 40
+    # mobile app scan via BLE
     # no magic needed, just strip off any leading zeros
     card_number_as_int = card_number.sub(/^0*/, '')
+    @log.debug card_number_as_int
     return card_number_as_int
   else
     return 0
-  end  
+  end
 end
 
 def get_access_list
@@ -174,7 +177,7 @@ def get_access_list
   @log.debug "Got access list."
   parsed_data = JSON.parse(raw)
   access_list = parsed_data["data"]
-  @log.debug "Parsed access list."  
+  @log.debug "Parsed access list."
   {
     access_list: access_list,
     modified: modified
@@ -196,16 +199,16 @@ end
 
 def access_allowed_beeps
 x = PCProxLib.BeepNow(1, true)
-end  
+end
 
 def access_denied_beeps
 x = PCProxLib.BeepNow(3, false)
-end  
+end
 
 def access_granted(card, direction)
   @log.debug "Access granted: #{card}"
   puts "ACCESS GRANTED"
-  
+
   # control relays for solenoid
   # calls external script so this script keeps on moving
   # external python script even, because fuck managing GPIO ports with ruby
@@ -216,7 +219,7 @@ def access_granted(card, direction)
     Process.detach(in_action)
   elsif direction == "out"
     @log.debug "firing egress relay..."
-    out_action = fork { exec("python3 /home/ubuntu/site-sentinel-box-usb-readers/solenoid_egress.py") }  
+    out_action = fork { exec("python3 /home/ubuntu/site-sentinel-box-usb-readers/solenoid_egress.py") }
     Process.detach(out_action)
   end
   access_allowed_beeps
@@ -242,18 +245,18 @@ def verify_card_access(card, access_list, direction)
   encrypted_card = BCrypt::Engine.hash_secret(card, SALT)
   puts "Card: #{encrypted_card}"
   @log.debug "Encrypted card: #{encrypted_card}"
-  
+
   contractor = access_list.find { |h| h['token'] == encrypted_card }
   if not contractor.nil?
     access_granted(encrypted_card, direction)
-    log_access_granted(contractor["contractor_id"], card, direction)    
+    log_access_granted(contractor["contractor_id"], card, direction)
   else
     access_denied(encrypted_card)
-    log_access_denied(card, direction)    
+    log_access_denied(card, direction)
   end
 end
 
 def reader_online(reader, direction)
   sleep 1.5 if direction == "egress" # so 'reader online' beeps happen separately, otherwise they happen at the same time
   reader.BeepNow(2, false)
-end  
+end
