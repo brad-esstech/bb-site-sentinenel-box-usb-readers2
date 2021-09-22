@@ -10,12 +10,23 @@ require_relative 'worker.rb' # sidekiq workers
 @log.info "-------------------------------------------"
 @log.info "Starting..."
 
+# setup scheduler to reconnect to USB readers every hour
+scheduler = Rufus::Scheduler.new
+scheduler.every '1m' do
+  @log.debug "Running scheduled reconnection to reader..."
+  starting = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+  initialise_and_connect_to_reader
+  ending = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+  elapsed = ending - starting
+  @log.info "Elapsed: #{elapsed}"
+end
+
 # initial load of access list
 @log.info "Getting access list..."
 @access_list = get_access_list
 @log.info "Got access list."
 
-# connect to reader
+# initial connection to reader
 initialise_and_connect_to_reader
 
 @log.info "Sending two beeps to show reader is online..."
@@ -25,14 +36,6 @@ reader_online(PCProxLib, "ingress")
 time_to_quit = false
 
 until time_to_quit == true
-  if Time.now.strftime("%S").to_s == "00"
-    starting = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-    initialise_and_connect_to_reader
-    ending = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-    elapsed = ending - starting
-    @log.info "Elapsed: #{elapsed}"
-  end
-  
   card = read_card
   sleep 0.25
   if card != 0
