@@ -25,6 +25,14 @@ reader_online(PCProxLib, "ingress")
 time_to_quit = false
 
 until time_to_quit == true
+  if Time.now.strftime("%S").to_s == "00"
+    starting = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    initialise_and_connect_to_reader
+    ending = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    elapsed = ending - starting
+    @log.info "Elapsed: #{elapsed}"
+  end
+  
   card = read_card
   sleep 0.25
   if card != 0
