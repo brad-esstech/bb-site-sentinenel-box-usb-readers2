@@ -10,31 +10,24 @@ require_relative 'worker.rb' # sidekiq workers
 @log.info "-------------------------------------------"
 @log.info "Starting..."
 
+# setup scheduler to reconnect to USB readers every hour
+scheduler = Rufus::Scheduler.new
+scheduler.every '1m' do
+  @log.debug "Running scheduled reconnection to reader..."
+  starting = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+  initialise_and_connect_to_reader
+  ending = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+  elapsed = ending - starting
+  @log.info "Elapsed: #{elapsed}"
+end
+
 # initial load of access list
 @log.info "Getting access list..."
 @access_list = get_access_list
 @log.info "Got access list."
 
-usb_only = set_device_type_to_usb
-if usb_only == false
-  @log.error "Could not set PCProxLib device types to USB only!"
-  abort
-end
-
-@log.info "Connecting to reader via SDK..."
-
-@log.info "Searching for reader with ESN of #{EGRESS_CARD_READER_ESN}..."
-egress_reader_id = find_device(EGRESS_CARD_READER_ESN)
-
-if egress_reader_id == nil
-  @log.error "Couldn't find reader with ESN of #{EGRESS_CARD_READER_ESN}!"
-  abort
-end
-
-@log.info "Reader ##{egress_reader_id} has an ESN of #{EGRESS_CARD_READER_ESN}!"
-
-set_active_device(egress_reader_id)
-@log.info "Connected to reader."
+# initial connection to reader
+initialise_and_connect_to_reader
 
 @log.info "Sending two beeps to show reader is online..."
 reader_online(PCProxLib, "egress")
