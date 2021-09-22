@@ -12,7 +12,7 @@ require_relative 'worker.rb' # sidekiq workers
 
 # setup scheduler to reconnect to USB readers every hour
 scheduler = Rufus::Scheduler.new
-scheduler.every '1m' do
+scheduler.every '1h' do
   @log.debug "Running scheduled reconnection to reader..."
   starting = Process.clock_gettime(Process::CLOCK_MONOTONIC)
   initialise_and_connect_to_reader
