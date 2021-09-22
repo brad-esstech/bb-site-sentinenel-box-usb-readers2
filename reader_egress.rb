@@ -36,6 +36,9 @@ reader_online(PCProxLib, "egress")
 time_to_quit = false
 
 until time_to_quit == true
+  @log.info "Getting ESN..."
+  esn = get_esn
+  @log.info "ESN: #{esn}"
   @log.info "About to read card"
   card = read_card
   @log.info "Read card: response: #{card}"
