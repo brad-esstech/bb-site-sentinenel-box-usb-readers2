@@ -36,7 +36,9 @@ reader_online(PCProxLib, "ingress")
 time_to_quit = false
 
 until time_to_quit == true
+  @log.info "About to read card"
   card = read_card
+  @log.info "Read card: response: #{card}"
   sleep 0.25
   if card != 0
     @log.info "Found card: #{card}..."
