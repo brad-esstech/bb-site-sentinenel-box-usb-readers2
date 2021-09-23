@@ -4,22 +4,6 @@ require_relative 'config.rb' # site config
 require_relative 'common.rb' # common functions
 require_relative 'worker.rb' # sidekiq workers
 
-
-require 'stackify-api-ruby'
-
-Stackify.setup do |config|
-  config.api_key = "5Yu6Hf3Vj8Gt4Aw5Nn2Mw6Yx8Kk9Zp3Du7Yn3Jo"
-  config.env = :development
-  config.app_name = "ssa-dev-gate-1"
-end
-
-@log = Logger.new('mylog.log')
-@log = Stackify::LoggerProxy.new(@log)
-Stackify.run
-
-#@log = Logger.new('/home/ubuntu/site-sentinel-box-usb-readers/log/ingress.txt', 'daily')
-#@log.datetime_format = "%d-%m-%Y %H:%M:%S"
-
 @log.info "-------------------------------------------"
 @log.info "Starting..."
 

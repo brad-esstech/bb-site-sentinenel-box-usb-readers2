@@ -5,6 +5,8 @@ require 'httparty'
 require 'bugsnag'
 require 'evdev'
 require 'ffi'
+require 'stackify-api-ruby'
+
 
 # Bugsnag config
 # Bugsnag.configure do |config|
