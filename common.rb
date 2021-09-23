@@ -110,7 +110,9 @@ def find_device(esn)
         return device
       else
         @log.info "Didn't find the right device :("
-        return nil        
+        if device == number_of_devices-1
+          return nil
+        end
       end
       @log.info "-----------------------------------------------"
     end
