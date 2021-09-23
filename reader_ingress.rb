@@ -6,7 +6,10 @@ require_relative 'worker.rb' # sidekiq workers
 
 
 
-@log = Logger.new('/home/ubuntu/site-sentinel-box-usb-readers/log/ingress.txt', 'daily')
+# @log = Logger.new('/home/ubuntu/site-sentinel-box-usb-readers/log/ingress.txt', 'daily')
+
+
+@log = ::NewRelic::Agent::Logging::DecoratingLogger.new('home/ubuntu/site-sentinel-box-usb-readers/log/ingress.txt')
 @log.datetime_format = "%d-%m-%Y %H:%M:%S"
 
 @log.info "-------------------------------------------"
