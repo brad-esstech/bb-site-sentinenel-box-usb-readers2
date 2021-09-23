@@ -28,6 +28,7 @@ until time_to_quit == true
   begin
     # try to get ESN from the reader, to ensure it's still connected      
     esn = get_esn
+    @log.debug "ESN: #{esn}"
   rescue => e
     @log.warning "Error connecting to reader!"
     @log.warning "Error class: #{e.class}"
