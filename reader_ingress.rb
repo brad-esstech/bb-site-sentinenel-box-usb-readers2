@@ -14,7 +14,7 @@ Stackify.setup do |config|
 end
 
 @log = Logger.new('mylog.log')
-@log = Stackify::LoggerProxy.new(logger)
+@log = Stackify::LoggerProxy.new(@log)
 Stackify.run
 
 #@log = Logger.new('/home/ubuntu/site-sentinel-box-usb-readers/log/ingress.txt', 'daily')
