@@ -10,7 +10,7 @@ Stackify.setup do |config|
   config.app_name = "ssa-dev-gate-1-EGRESS"
 end
 
-@log = Logger.new('/home/ubuntu/site-sentinel-box-usb-readers/log/ingress.txt', 'daily')
+@log = Logger.new('/home/ubuntu/site-sentinel-box-usb-readers/log/egress.txt', 'daily')
 @log.datetime_format = "%d-%m-%Y %H:%M:%S"
 #@log = Stackify::LoggerProxy.new(@log)
 #Stackify.run
