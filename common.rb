@@ -105,8 +105,9 @@ def find_device(esn)
       set_active_device(device)
       @log.info "Part number: #{get_part_number}"
       this_esn = get_esn
-      @log.info "ESN from get_esn function: #{this_esn.inspect}"
-      @log.info "ESN we're looking for: #{esn.inspect}"
+      @log.info "ESN from get_esn function: #{this_esn}"
+      @log.info "ESN we're looking for: #{esn}"
+      esn = nil if esn == "" # edge case - JB test reader that has a blank ESN
       if this_esn == esn
         return device
       else
