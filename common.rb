@@ -5,7 +5,6 @@ require 'httparty'
 require 'bugsnag'
 require 'evdev'
 require 'ffi'
-require 'rufus-scheduler'
 
 # Bugsnag config
 # Bugsnag.configure do |config|
