@@ -36,12 +36,18 @@ reader_online(PCProxLib, "ingress")
 time_to_quit = false
 
 until time_to_quit == true
-  @log.info "Getting ESN..."
-  esn = get_esn
-  @log.info "ESN: #{esn}"
-  @log.info "About to read card"
+  begin
+    # try to get ESN from the reader, to ensure it's still connected      
+    esn = get_esn
+  rescue => e
+    @log.warning "Error connecting to reader!"
+    @log.warning "Error class: #{e.class}"
+    @log.warning "Error: #{e.message}"
+    @log.warning "Error: #{e.trace}"
+    # reconnect to reader
+    initialise_and_connect_to_reader
+  end
   card = read_card
-  @log.info "Read card: response: #{card}"
   sleep 0.25
   if card != 0
     @log.info "Found card: #{card}..."
