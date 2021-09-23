@@ -4,6 +4,8 @@ require_relative 'config.rb' # site config
 require_relative 'common.rb' # common functions
 require_relative 'worker.rb' # sidekiq workers
 
+
+
 @log = Logger.new('/home/ubuntu/site-sentinel-box-usb-readers/log/ingress.txt', 'daily')
 @log.datetime_format = "%d-%m-%Y %H:%M:%S"
 
