@@ -27,7 +27,8 @@ time_to_quit = false
 until time_to_quit == true
   # try to get ESN from the reader, to ensure it's still connected      
   esn = get_esn
-  @log.debug "ESN: #{esn}"
+  @log.debug "ESN: #{esn.inspect}"
+  
   if esn == ""
     @log.info "Error connecting to reader!"
     # reconnect to reader
