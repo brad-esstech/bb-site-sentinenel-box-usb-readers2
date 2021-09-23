@@ -5,6 +5,7 @@ require 'httparty'
 require 'bugsnag'
 require 'evdev'
 require 'ffi'
+require 'honeybadger' # should always be last
 
 # Bugsnag config
 # Bugsnag.configure do |config|

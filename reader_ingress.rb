@@ -8,6 +8,7 @@ require_relative 'worker.rb' # sidekiq workers
 @log.datetime_format = "%d-%m-%Y %H:%M:%S"
 
 @log.info "-------------------------------------------"
+Honeybadger.notify("Something is wrong here", class_name: "MyError")
 @log.info "Starting..."
 
 # initial load of access list
