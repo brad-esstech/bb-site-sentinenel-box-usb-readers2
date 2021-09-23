@@ -158,7 +158,7 @@ def initialise_and_connect_to_egress_reader
     abort
   end
   
-  @log.info "Reader ##{ingress_reader_id} has an ESN of #{EGRESS_CARD_READER_ESN}!"
+  @log.info "Reader ##{egress_reader_id} has an ESN of #{EGRESS_CARD_READER_ESN}!"
   
   set_active_device(egress_reader_id)
   @log.info "Connected to reader."
