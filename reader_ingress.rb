@@ -7,7 +7,7 @@ require_relative 'worker.rb' # sidekiq workers
 Stackify.setup do |config|
   config.api_key = "5Yu6Hf3Vj8Gt4Aw5Nn2Mw6Yx8Kk9Zp3Du7Yn3Jo"
   config.env = :development
-  config.app_name = "ssa-dev-gate-1::reader_ingress"
+  config.app_name = "ssa-dev-gate-1-INGRESS"
 end
 
 @log = Logger.new('/home/ubuntu/site-sentinel-box-usb-readers/log/ingress.txt', 'daily')
