@@ -116,11 +116,7 @@ def find_device(esn)
   end
 end
 
-def initialise_and_connect_to_reader
-
-  # adding this in here for connections to reader that happen
-  # after the initial connection (in case of error reading card)
-  PCProxLib.USBDisconnect() # disconnect all USB readers
+def initialise_and_connect_to_ingress_reader
 
   usb_only = set_device_type_to_usb
   if usb_only == false
@@ -141,6 +137,30 @@ def initialise_and_connect_to_reader
   @log.info "Reader ##{ingress_reader_id} has an ESN of #{INGRESS_CARD_READER_ESN}!"
   
   set_active_device(ingress_reader_id)
+  @log.info "Connected to reader."
+end
+
+def initialise_and_connect_to_egress_reader
+
+  usb_only = set_device_type_to_usb
+  if usb_only == false
+    @log.error "Could not set PCProxLib device types to USB only!"
+    abort
+  end
+  
+  @log.info "Connecting to reader via SDK..."
+  
+  @log.info "Searching for reader with ESN of #{EGRESS_CARD_READER_ESN}..."
+  egress_reader_id = find_device(EGRESS_CARD_READER_ESN)
+  
+  if egress_reader_id == nil
+    @log.error "Couldn't find reader with ESN of #{EGRESS_CARD_READER_ESN}!"
+    abort
+  end
+  
+  @log.info "Reader ##{ingress_reader_id} has an ESN of #{EGRESS_CARD_READER_ESN}!"
+  
+  set_active_device(egress_reader_id)
   @log.info "Connected to reader."
 end
 

@@ -27,7 +27,7 @@ end
 @log.info "Got access list."
 
 # initial connection to reader
-initialise_and_connect_to_reader
+initialise_and_connect_to_egress_reader
 
 @log.info "Sending two beeps to show reader is online..."
 reader_online(PCProxLib, "egress")
@@ -45,7 +45,7 @@ until time_to_quit == true
     @log.warning "Error: #{e.message}"
     @log.warning "Error: #{e.trace}"
     # reconnect to reader
-    initialise_and_connect_to_reader
+    initialise_and_connect_to_egress_reader
   end
   card = read_card
   sleep 0.25
