@@ -12,8 +12,8 @@ end
 
 @log = Logger.new('/home/ubuntu/site-sentinel-box-usb-readers/log/ingress.txt', 'daily')
 @log.datetime_format = "%d-%m-%Y %H:%M:%S"
-@log = Stackify::LoggerProxy.new(@log)
-Stackify.run
+#@log = Stackify::LoggerProxy.new(@log)
+#Stackify.run
 
 @log.info "-------------------------------------------"
 @log.info "Starting..."
