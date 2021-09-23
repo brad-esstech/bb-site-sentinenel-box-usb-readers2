@@ -104,9 +104,13 @@ def find_device(esn)
       set_active_device(device)
       @log.info "Part number: #{get_part_number}"
       this_esn = get_esn
-      @log.info "ESN: #{this_esn}"
+      @log.info "ESN from get_esn function: #{this_esn}"
+      @log.info "ESN we're looking for: #{esn}"
       if this_esn == esn
         return device
+      else
+        @log.info "Didn't find the right device :("
+        return nil        
       end
       @log.info "-----------------------------------------------"
     end
