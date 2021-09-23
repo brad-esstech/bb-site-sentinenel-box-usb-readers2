@@ -25,16 +25,14 @@ reader_online(PCProxLib, "egress")
 time_to_quit = false
 
 until time_to_quit == true
-  begin
-    # try to get ESN from the reader, to ensure it's still connected      
-    esn = get_esn
-  rescue => e
-    @log.warning "Error connecting to reader!"
-    @log.warning "Error class: #{e.class}"
-    @log.warning "Error: #{e.message}"
-    @log.warning "Error: #{e.trace}"
+  # try to get ESN from the reader, to ensure it's still connected      
+  esn = get_esn
+  # @log.debug "ESN: #{esn.inspect}" # will fill the logs but good for debugging
+  if esn == nil
+    @log.info "Error connecting to reader!"
     # reconnect to reader
     initialise_and_connect_to_egress_reader
+    sleep 0.2
   end
   card = read_card
   sleep 0.25
