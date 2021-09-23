@@ -30,9 +30,6 @@ until time_to_quit == true
   @log.debug "ESN: #{esn}"
   if esn != INGRESS_CARD_READER_ESN      
     @log.info "Error connecting to reader!"
-    @log.info "Error class: #{e.class}"
-    @log.info "Error: #{e.message}"
-    @log.info "Error: #{e.trace}"
     # reconnect to reader
     initialise_and_connect_to_ingress_reader
     sleep 0.2
