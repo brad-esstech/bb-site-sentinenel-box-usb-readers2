@@ -14,5 +14,3 @@ gem 'rack', '~> 2.2'
 gem 'ruby', '~> 0.1.0'
 gem 'serialport', '~> 1.3'
 gem 'sidekiq', '~> 6.1'
-gem 'stackify-api-ruby'
-
