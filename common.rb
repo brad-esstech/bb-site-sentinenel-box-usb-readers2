@@ -331,7 +331,7 @@ def verify_card_access(card, access_list, direction)
   contractor = access_list.find { |h| h['token'] == encrypted_card }
   if not contractor.nil?
 
-    if BADGE_OUT_BEFORE_BADGE_IN
+    if BADGE_OUT_BEFORE_BADGE_IN == true
       # contractor has access to site;
       # check to see if they are currently on site or not
       is_contractor_on_site(encrypted_card)
