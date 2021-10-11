@@ -310,8 +310,6 @@ def is_contractor_on_site(card)
     elapsed = ending - starting
     puts "TIME ELAPSED: #{elapsed}"
 
-    pp response
-
     # TEMPORARY FORCE TO FALSE
     return true
 
@@ -335,7 +333,8 @@ def verify_card_access(card, access_list, direction)
 
     if direction == "in"
       
-      if BADGE_OUT_BEFORE_BADGE_IN
+      if BADGE_OUT_BEFORE_BADGE_IN # set in config.rb
+        
         @log.debug "Checking to see if contractor is already marked as on site..."
         # contractor has access to site;
         # check to see if they are currently on site or not
@@ -363,12 +362,13 @@ def verify_card_access(card, access_list, direction)
     
     elsif direction == "out"
       # don't care if marked on site or not,
-      # they should be able to get out
+      # they should be able to get out if their card is valid
       access_granted(encrypted_card, direction)
       log_access_granted(contractor["contractor_id"], card, direction)
     end
 
   else # not in access list
+    @log.debug "Card is not present in the access list."
     access_denied(encrypted_card)
     log_access_denied(card, direction)
   end
