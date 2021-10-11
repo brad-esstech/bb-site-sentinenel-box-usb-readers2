@@ -311,7 +311,7 @@ def is_contractor_on_site(card)
     puts "TIME ELAPSED: #{elapsed}"
 
     # TEMPORARY FORCE TO FALSE
-    return true
+    return false
 
   else
     puts "ERROR!"
