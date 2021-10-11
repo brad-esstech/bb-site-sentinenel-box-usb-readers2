@@ -294,6 +294,24 @@ def log_access_denied(card, direction)
   AccessDeniedWorker.perform_async(card, direction, Time.now, GATE_ID)
 end
 
+def is_contractor_on_site(card)
+  
+  on_site_report_url = "#{API_BASE}/gates/reports/on_site"
+  
+  response = HTTParty.get(on_site_report_url, {
+    headers: {"Authorization" => "Token #{GATE_ID}" }
+  })
+  
+  if response.code == 200
+    pp response
+    abort
+  else
+    puts "ERROR!"
+  end  
+  
+end  
+
+
 def verify_card_access(card, access_list, direction)
   puts "VERIFYING..."
   @log.debug "Verifying card access: #{card}"
@@ -303,6 +321,11 @@ def verify_card_access(card, access_list, direction)
 
   contractor = access_list.find { |h| h['token'] == encrypted_card }
   if not contractor.nil?
+
+    # contractor has access to site;
+    # check to see if they are currently on site or not
+
+
     access_granted(encrypted_card, direction)
     log_access_granted(contractor["contractor_id"], card, direction)
   else

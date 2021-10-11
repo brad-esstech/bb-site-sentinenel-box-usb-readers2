@@ -24,6 +24,12 @@ INGRESS_CARD_READER_ESN = ""
 EGRESS_CARD_READER_ESN = ""
 
 # -----------------------------------------------
+# User can only badge in if already badged out?
+# -----------------------------------------------
+
+BADGE_OUT_BEFORE_BADGE_IN = true
+
+# -----------------------------------------------
 # Bugsnag settings
 # -----------------------------------------------
 # bugsnag API key
@@ -35,3 +41,4 @@ BUGSNAG_API_KEY = ""
 # DO NOT CHANGE ANYTHING BELOW HERE
 # -----------------------------------------------
 ACCESS_LIST = "/home/ubuntu/site-sentinel-box-usb-readers/access_list.txt"
+API_BASE = "https://www.sitesentinel.com.au/api"
