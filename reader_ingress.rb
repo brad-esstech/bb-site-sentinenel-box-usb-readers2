@@ -6,8 +6,6 @@ require_relative 'worker.rb' # sidekiq workers
 
 @log = Logger.new('/home/ubuntu/site-sentinel-box-usb-readers/log/ingress.txt', 'daily')
 @log.datetime_format = "%d-%m-%Y %H:%M:%S"
-#@log = Stackify::LoggerProxy.new(@log)
-#Stackify.run
 
 @log.info "-------------------------------------------"
 @log.info "Starting..."
@@ -29,7 +27,7 @@ time_to_quit = false
 until time_to_quit == true
   # try to get ESN from the reader, to ensure it's still connected      
   esn = get_esn
-  @log.debug "ESN: #{esn.inspect}" # will fill the logs but good for debugging
+  # @log.debug "ESN: #{esn.inspect}" # will fill the logs but good for debugging
   if esn == nil
     @log.info "Error connecting to reader!"
     # reconnect to reader

@@ -6,8 +6,6 @@ require_relative 'worker.rb' # sidekiq workers
 
 @log = Logger.new('/home/ubuntu/site-sentinel-box-usb-readers/log/egress.txt', 'daily')
 @log.datetime_format = "%d-%m-%Y %H:%M:%S"
-#@log = Stackify::LoggerProxy.new(@log)
-#Stackify.run
 
 @log.info "-------------------------------------------"
 @log.info "Starting..."
