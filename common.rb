@@ -312,8 +312,9 @@ def is_contractor_on_site(card)
 
     pp response
 
+    # TEMPORARY FORCE TO FALSE
+    return false
 
-    abort
   else
     puts "ERROR!"
   end  
@@ -329,17 +330,37 @@ def verify_card_access(card, access_list, direction)
   @log.debug "Encrypted card: #{encrypted_card}"
 
   contractor = access_list.find { |h| h['token'] == encrypted_card }
-  if not contractor.nil?
+  
+  if not contractor.nil? # make sure they're in the access list
 
-    if BADGE_OUT_BEFORE_BADGE_IN == true
-      # contractor has access to site;
-      # check to see if they are currently on site or not
-      is_contractor_on_site(encrypted_card)
-    end
+    if direction == "in"
+      
+      if BADGE_OUT_BEFORE_BADGE_IN
+        # contractor has access to site;
+        # check to see if they are currently on site or not
+        on_site = is_contractor_on_site(encrypted_card)
+      else
+        on_site = false # force to 'not on site' to continue process below
+      end
     
-    access_granted(encrypted_card, direction)
-    log_access_granted(contractor["contractor_id"], card, direction)
-  else
+      if not on_site
+        # contractor is not currently on site, or we're
+        # not checking BADGE_OUT_BEFORE_BADGE IN; allow them in!
+        access_granted(encrypted_card, direction)
+        log_access_granted(contractor["contractor_id"], card, direction)
+      else
+        access_denied(encrypted_card)
+        log_access_denied(card, direction)
+      end
+    
+    elsif direction == "out"
+      # don't care if marked on site or not,
+      # they should be able to get out
+      access_granted(encrypted_card, direction)
+      log_access_granted(contractor["contractor_id"], card, direction)
+    end
+
+  else # not in access list
     access_denied(encrypted_card)
     log_access_denied(card, direction)
   end
