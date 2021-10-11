@@ -336,9 +336,17 @@ def verify_card_access(card, access_list, direction)
     if direction == "in"
       
       if BADGE_OUT_BEFORE_BADGE_IN
+        @log.debug "Checking to see if contractor is already marked as on site..."
         # contractor has access to site;
         # check to see if they are currently on site or not
         on_site = is_contractor_on_site(encrypted_card)
+        
+        if on_site == true
+          @log.debug "Contractor is already marked as on site!"
+        else
+          @log.debug "Contractor is not marked as on site."
+        end
+        
       else
         on_site = false # force to 'not on site' to continue process below
       end
