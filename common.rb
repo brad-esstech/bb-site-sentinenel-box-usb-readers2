@@ -313,7 +313,7 @@ def is_contractor_on_site(card)
     pp response
 
     # TEMPORARY FORCE TO FALSE
-    return false
+    return true
 
   else
     puts "ERROR!"
