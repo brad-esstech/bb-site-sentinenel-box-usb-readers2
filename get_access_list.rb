@@ -1,6 +1,7 @@
 #!/usr/bin/env ruby
 
 require_relative 'config.rb' # load site config
+require 'httparty'
 
 api_url = "#{API_BASE}/api/gates/access_tokens"
 
