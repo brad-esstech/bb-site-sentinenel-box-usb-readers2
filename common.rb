@@ -297,13 +297,22 @@ end
 def is_contractor_on_site(card)
   
   on_site_report_url = "#{API_BASE}/gates/reports/on_site"
+
+  starting = Process.clock_gettime(Process::CLOCK_MONOTONIC)
   
   response = HTTParty.get(on_site_report_url, {
     headers: {"Authorization" => "Token #{GATE_ID}" }
   })
   
   if response.code == 200
+
+    ending = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    elapsed = ending - starting
+    puts "TIME ELAPSED: #{elapsed}"
+
     pp response
+
+
     abort
   else
     puts "ERROR!"
@@ -324,7 +333,7 @@ def verify_card_access(card, access_list, direction)
 
     # contractor has access to site;
     # check to see if they are currently on site or not
-
+    is_contractor_on_site(encrypted_card)
 
     access_granted(encrypted_card, direction)
     log_access_granted(contractor["contractor_id"], card, direction)
