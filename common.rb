@@ -317,7 +317,7 @@ def is_contractor_on_site(card)
 
     response = HTTParty.post(on_site_report_url, 
       headers: {"Content-Type" => "application/json", "Authorization" => "Token #{GATE_ID}" },
-      body: {"access_token" => "#{card}" }, timeout: ANTI_PASSBACK_SERVER_QUERY_TIMEOUT
+      body: {"access_token=#{card}" }, timeout: ANTI_PASSBACK_SERVER_QUERY_TIMEOUT
     )
 
     ending = Process.clock_gettime(Process::CLOCK_MONOTONIC)
