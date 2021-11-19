@@ -310,9 +310,15 @@ def is_contractor_on_site(card)
     @log.debug "Timeout: #{ANTI_PASSBACK_SERVER_QUERY_TIMEOUT}"
     starting = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
-    response = HTTParty.post(on_site_report_url, timeout: ANTI_PASSBACK_SERVER_QUERY_TIMEOUT, {
-      body: "access_token=#{card}",
-      headers: {"Content-Type" => "application/x-www-form-urlencoded", "charset" => "utf-8", "Authorization" => "Token #{GATE_ID}" }})
+    response = HTTParty.post(on_site_report_url, {
+      body: "access_token=#{card}", timeout: 0.1,
+      headers: {
+        "Content-Type" => "application/x-www-form-urlencoded",
+        "charset" => "utf-8",
+        "Authorization" => "Token #{GATE_ID}"
+      }
+    })
+
     ending = Process.clock_gettime(Process::CLOCK_MONOTONIC)
     elapsed = ending - starting
     @log.debug "TIME ELAPSED: #{elapsed}"
