@@ -308,27 +308,28 @@ def is_contractor_on_site(card)
   @log.debug on_site_report_url
 
   begin
-    starting = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-
-    @log.debug "Gate ID: #{GATE_ID}"
-    @log.debug "Card: #{card}"
     @log.debug "Timeout: #{ANTI_PASSBACK_SERVER_QUERY_TIMEOUT}"
-
+    starting = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
     response = HTTParty.post(on_site_report_url, {
       body: "access_token=#{card}", timeout: ANTI_PASSBACK_SERVER_QUERY_TIMEOUT,
       headers: {"Content-Type" => "application/x-www-form-urlencoded", "charset" => "utf-8", "Authorization" => "Token #{GATE_ID}" }})
-
     ending = Process.clock_gettime(Process::CLOCK_MONOTONIC)
     elapsed = ending - starting
     @log.debug "TIME ELAPSED: #{elapsed}"
-
+    @log.debug "RESPONSE:"
     @log.debug response
-    @log.debug response.code
     
     if response.code == 200
       # check to see if returned JSON includes the card we're looking for, return true or false
-      return true # TEMPORARY FORCE TO TRUE
+      if response["data"][0].nil? # did we get a record back?
+        @log.debug "Contractor is not listed as on site."
+        return true
+      else
+        @log.debug "Contractor is currently listed as on site!"
+        puts "Last checked in - #{response["data"][0]["checked_in_at"]}"
+        return false
+      end
 
     else
       @log.debug "ERROR! Non-200 response code from server."
