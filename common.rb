@@ -400,16 +400,6 @@ def verify_card_access(card, access_list, direction)
   end
 end
 
-
-
-
-
-
-
-
-
-
-
 def reader_online(reader, direction)
   sleep 1.5 if direction == "egress" # so 'reader online' beeps happen separately, otherwise they happen at the same time
   reader.BeepNow(2, false)
