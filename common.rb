@@ -335,12 +335,7 @@ def is_contractor_on_site(card)
       return nil
     end
 
-  rescue Net::OpenTimeout => error
-    @log.debug "Timeout (#{ANTI_PASSBACK_SERVER_QUERY_TIMEOUT} sec) occurred connecting to server."
-    return nil
-  end
-  
-  rescue Net::ReadTimeout => error
+  rescue Net::OpenTimeout, Net::ReadTimeout => error
     @log.debug "Timeout (#{ANTI_PASSBACK_SERVER_QUERY_TIMEOUT} sec) occurred attempting to verify if contractor is currently on site."
     return nil
   end
