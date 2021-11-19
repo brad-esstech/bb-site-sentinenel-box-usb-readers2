@@ -307,6 +307,9 @@ def is_contractor_on_site(card)
   on_site_report_url = "#{API_BASE}/gates/reports/on_site"
 
   begin
+    
+    temp_timeout = 0.2
+    
     @log.debug "Timeout: #{ANTI_PASSBACK_SERVER_QUERY_TIMEOUT} seconds"
     starting = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
@@ -317,7 +320,7 @@ def is_contractor_on_site(card)
         "charset" => "utf-8",
         "Authorization" => "Token #{GATE_ID}"
       },
-      timeout: ANTI_PASSBACK_SERVER_QUERY_TIMEOUT
+      timeout: temp_timeout
     })
 
     ending = Process.clock_gettime(Process::CLOCK_MONOTONIC)
