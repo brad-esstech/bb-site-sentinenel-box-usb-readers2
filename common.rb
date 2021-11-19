@@ -324,11 +324,11 @@ def is_contractor_on_site(card)
       # check to see if returned JSON includes the card we're looking for, return true or false
       if response["data"][0].nil? # did we get a record back?
         @log.debug "Contractor is not listed as on site."
-        return true
+        return false
       else
         @log.debug "Contractor is currently listed as on site!"
         puts "Last checked in - #{response["data"][0]["checked_in_at"]}"
-        return false
+        return true
       end
 
     else
