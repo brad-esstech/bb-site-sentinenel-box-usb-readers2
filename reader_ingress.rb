@@ -15,8 +15,6 @@ if ANTI_PASSBACK
 else
   @log.info "Anti-Passback is disabled."
 end
-  
-@log.info "Anti-Passback enabled"
 
 # initial load of access list
 @log.info "Getting access list..."
