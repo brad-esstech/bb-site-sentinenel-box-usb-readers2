@@ -317,13 +317,12 @@ def is_contractor_on_site(card)
     ending = Process.clock_gettime(Process::CLOCK_MONOTONIC)
     elapsed = ending - starting
     @log.debug "TIME ELAPSED: #{elapsed}"
-    @log.debug "RESPONSE:"
-    @log.debug response
+    @log.debug "Response code: #{response.code}"
     
     if response.code == 200
+      @log.debug "Response data: #{response["data"]}"
       # check to see if returned JSON includes the card we're looking for, return true or false
       if response["data"][0].nil? # did we get a record back?
-        @log.debug "Contractor is not listed as on site."
         return false
       else
         @log.debug "Contractor is currently listed as on site!"
@@ -334,6 +333,7 @@ def is_contractor_on_site(card)
     else
       @log.debug "ERROR! Non-200 response code from server."
       @log.debug "Response code: #{response.code}"
+      @log.debug "Response: #{response}"
       return nil
     end
   
