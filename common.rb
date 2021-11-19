@@ -296,8 +296,6 @@ end
 
 def is_contractor_on_site(card)
   
-  timeout_in_seconds = 2
-  
   on_site_report_url = "#{API_BASE}/gates/reports/on_site"
 
   begin
@@ -305,7 +303,7 @@ def is_contractor_on_site(card)
       
     response = HTTParty.post(on_site_report_url, 
       headers: {"Content-Type" => "application/json", "Authorization" => "Token #{GATE_ID}" },
-      body: {"access_token" => "#{card}" }, timeout: timeout_in_seconds
+      body: {"access_token" => "#{card}" }, timeout: ANTI_PASSBACK_SERVER_QUERY_TIMEOUT
     )
 
     ending = Process.clock_gettime(Process::CLOCK_MONOTONIC)
@@ -322,17 +320,13 @@ def is_contractor_on_site(card)
     else
       puts "ERROR! Non-200 response code from server."
       puts "Response code: #{response.code}"
-      puts "Assume access attempt is valid at this point."
-      return true
+      return nil
     end
   
   rescue Net::ReadTimeout => error
-    puts "Timeout (#{timeout_in_seconds} sec) attempting to verify if contractor is currently on site."
-    puts "Assume access attempt is valid at this point."
-    return true
+    puts "Timeout (#{ANTI_PASSBACK_SERVER_QUERY_TIMEOUT} sec) occurred attempting to verify if contractor is currently on site."
+    return nil
   end
-
-  
 end  
 
 
@@ -349,7 +343,7 @@ def verify_card_access(card, access_list, direction)
 
     if direction == "in"
       
-      if ANTI-PASSBACK # set in config.rb
+      if ANTI_PASSBACK # set in config.rb
         
         @log.debug "Checking to see if contractor is already marked as on site..."
         # contractor has access to site;
