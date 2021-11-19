@@ -307,11 +307,11 @@ def is_contractor_on_site(card)
   on_site_report_url = "#{API_BASE}/gates/reports/on_site"
 
   begin
-    @log.debug "Timeout: #{ANTI_PASSBACK_SERVER_QUERY_TIMEOUT}"
+    @log.debug "Timeout: #{ANTI_PASSBACK_SERVER_QUERY_TIMEOUT} seconds"
     starting = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
     response = HTTParty.post(on_site_report_url, {
-      body: "access_token=#{card}", timeout: 1.5,
+      body: "access_token=#{card}", timeout: #{ANTI_PASSBACK_SERVER_QUERY_TIMEOUT},
       headers: {
         "Content-Type" => "application/x-www-form-urlencoded",
         "charset" => "utf-8",
@@ -321,7 +321,7 @@ def is_contractor_on_site(card)
 
     ending = Process.clock_gettime(Process::CLOCK_MONOTONIC)
     elapsed = ending - starting
-    @log.debug "TIME ELAPSED: #{elapsed}"
+    @log.debug "TIME ELAPSED: #{elapsed} seconds"
     @log.debug "Response code: #{response.code}"
     
     if response.code == 200
