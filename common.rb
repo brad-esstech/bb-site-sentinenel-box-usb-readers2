@@ -18,6 +18,11 @@ at_exit do
 end
 # end Bugsnag config
 
+# set HTTParty timeout
+module HTTParty
+  default_timeout ANTI_PASSBACK_SERVER_QUERY_TIMEOUT
+end
+
 # We need to talk to the reader
 module PCProxLib
   extend FFI::Library
@@ -311,7 +316,7 @@ def is_contractor_on_site(card)
     starting = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
     response = HTTParty.post(on_site_report_url, {
-      body: "access_token=#{card}", timeout: #{ANTI_PASSBACK_SERVER_QUERY_TIMEOUT},
+      body: "access_token=#{card}",
       headers: {
         "Content-Type" => "application/x-www-form-urlencoded",
         "charset" => "utf-8",
