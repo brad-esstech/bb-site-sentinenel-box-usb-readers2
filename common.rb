@@ -305,7 +305,7 @@ end
 def is_contractor_on_site(card)
   
   on_site_report_url = "#{API_BASE}/gates/reports/on_site"
-  puts on_site_report_url
+  @log.debug on_site_report_url
 
   begin
     starting = Process.clock_gettime(Process::CLOCK_MONOTONIC)
@@ -317,23 +317,23 @@ def is_contractor_on_site(card)
 
     ending = Process.clock_gettime(Process::CLOCK_MONOTONIC)
     elapsed = ending - starting
-    puts "TIME ELAPSED: #{elapsed}"
+    @log.debug "TIME ELAPSED: #{elapsed}"
 
-    puts response
-    puts response.code
+    @log.debug response
+    @log.debug response.code
     
     if response.code == 200
       # check to see if returned JSON includes the card we're looking for, return true or false
       return true # TEMPORARY FORCE TO TRUE
 
     else
-      puts "ERROR! Non-200 response code from server."
-      puts "Response code: #{response.code}"
+      @log.debug "ERROR! Non-200 response code from server."
+      @log.debug "Response code: #{response.code}"
       return nil
     end
   
   rescue Net::ReadTimeout => error
-    puts "Timeout (#{ANTI_PASSBACK_SERVER_QUERY_TIMEOUT} sec) occurred attempting to verify if contractor is currently on site."
+    @log.debug "Timeout (#{ANTI_PASSBACK_SERVER_QUERY_TIMEOUT} sec) occurred attempting to verify if contractor is currently on site."
     return nil
   end
 end
