@@ -9,6 +9,9 @@ require_relative 'worker.rb' # sidekiq workers
 
 @log.info "-------------------------------------------"
 @log.info "Starting..."
+ANTI_PASSBACK == true ? @log.info "Anti-Passback is enabled for ingress." : @log.info "Anti-Passback is disabled."
+  
+@log.info "Anti-Passback enabled"
 
 # initial load of access list
 @log.info "Getting access list..."
