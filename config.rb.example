@@ -24,6 +24,13 @@ INGRESS_CARD_READER_ESN = ""
 EGRESS_CARD_READER_ESN = ""
 
 # -----------------------------------------------
+# User can only badge in if already badged out?
+# -----------------------------------------------
+
+ANTI_PASSBACK = true
+ANTI_PASSBACK_SERVER_QUERY_TIMEOUT = 2 #seconds
+
+# -----------------------------------------------
 # Bugsnag settings
 # -----------------------------------------------
 # bugsnag API key

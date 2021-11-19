@@ -294,6 +294,58 @@ def log_access_denied(card, direction)
   AccessDeniedWorker.perform_async(card, direction, Time.now, GATE_ID)
 end
 
+
+
+
+
+
+
+
+
+def is_contractor_on_site(card)
+  
+  on_site_report_url = "#{API_BASE}/gates/reports/on_site"
+
+  begin
+    starting = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      
+    response = HTTParty.post(on_site_report_url, 
+      headers: {"Content-Type" => "application/json", "Authorization" => "Token #{GATE_ID}" },
+      body: {"access_token" => "#{card}" }, timeout: ANTI_PASSBACK_SERVER_QUERY_TIMEOUT
+    )
+
+    ending = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    elapsed = ending - starting
+    puts "TIME ELAPSED: #{elapsed}"
+
+    puts response
+    puts response.code
+    
+    if response.code == 200
+      # check to see if returned JSON includes the card we're looking for, return true or false
+      return true # TEMPORARY FORCE TO TRUE
+
+    else
+      puts "ERROR! Non-200 response code from server."
+      puts "Response code: #{response.code}"
+      return nil
+    end
+  
+  rescue Net::ReadTimeout => error
+    puts "Timeout (#{ANTI_PASSBACK_SERVER_QUERY_TIMEOUT} sec) occurred attempting to verify if contractor is currently on site."
+    return nil
+  end
+end
+
+
+
+
+
+
+
+
+
+
 def verify_card_access(card, access_list, direction)
   puts "VERIFYING..."
   @log.debug "Verifying card access: #{card}"
@@ -302,14 +354,67 @@ def verify_card_access(card, access_list, direction)
   @log.debug "Encrypted card: #{encrypted_card}"
 
   contractor = access_list.find { |h| h['token'] == encrypted_card }
-  if not contractor.nil?
-    access_granted(encrypted_card, direction)
-    log_access_granted(contractor["contractor_id"], card, direction)
-  else
+  
+  if not contractor.nil? # make sure they're in the access list
+
+    if direction == "in"
+      
+      if ANTI_PASSBACK # set in config.rb
+        
+        @log.debug "Checking to see if contractor is already marked as on site..."
+        # contractor has access to site;
+        # check to see if they are currently on site or not
+        on_site = is_contractor_on_site(card)
+        
+        if on_site == true
+          @log.debug "Contractor is already marked as on site!"
+        elsif on_site == false
+          @log.debug "Contractor is not marked as on site."
+        elsif on_site == nil
+          @log.debug "Unable to determine if contractor is marked as on site or not."
+          @log.debug "Could be a server timeout, non-200 response or other issue."
+          @log.debug "Assuming contractor is NOT already on site to minimise site access issues."
+          on_site = false
+        end
+        
+      else
+        on_site = false # force to 'not on site' to continue process below
+      end
+    
+      if not on_site
+        # contractor is not currently on site, or
+        # we couldn't determine if they were on site or not, or
+        # we're not checking ANTI_PASSBACK IN; allow them in!
+        access_granted(encrypted_card, direction)
+        log_access_granted(contractor["contractor_id"], card, direction)
+      else
+        access_denied(encrypted_card)
+        log_access_denied(card, direction)
+      end
+    
+    elsif direction == "out"
+      # don't care if marked on site or not,
+      # they should be able to get out if their card is valid
+      access_granted(encrypted_card, direction)
+      log_access_granted(contractor["contractor_id"], card, direction)
+    end
+
+  else # not in access list
+    @log.debug "Card is not present in the access list."
     access_denied(encrypted_card)
     log_access_denied(card, direction)
   end
 end
+
+
+
+
+
+
+
+
+
+
 
 def reader_online(reader, direction)
   sleep 1.5 if direction == "egress" # so 'reader online' beeps happen separately, otherwise they happen at the same time
