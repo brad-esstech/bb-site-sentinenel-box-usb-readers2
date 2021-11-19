@@ -305,7 +305,6 @@ end
 def is_contractor_on_site(card)
   
   on_site_report_url = "#{API_BASE}/gates/reports/on_site"
-  @log.debug on_site_report_url
 
   begin
     @log.debug "Timeout: #{ANTI_PASSBACK_SERVER_QUERY_TIMEOUT}"
@@ -335,6 +334,11 @@ def is_contractor_on_site(card)
       @log.debug "Response: #{response}"
       return nil
     end
+
+  rescue Net::OpenTimeout => error
+    @log.debug "Timeout (#{ANTI_PASSBACK_SERVER_QUERY_TIMEOUT} sec) occurred connecting to server."
+    return nil
+  end
   
   rescue Net::ReadTimeout => error
     @log.debug "Timeout (#{ANTI_PASSBACK_SERVER_QUERY_TIMEOUT} sec) occurred attempting to verify if contractor is currently on site."
