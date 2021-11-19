@@ -296,26 +296,42 @@ end
 
 def is_contractor_on_site(card)
   
+  timeout_in_seconds = 2
+  
   on_site_report_url = "#{API_BASE}/gates/reports/on_site"
 
-  starting = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-  
-  response = HTTParty.get(on_site_report_url, {
-    headers: {"Authorization" => "Token #{GATE_ID}" }
-  })
-  
-  if response.code == 200
+  begin
+    starting = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      
+    response = HTTParty.post(on_site_report_url, 
+      headers: {"Content-Type" => "application/json", "Authorization" => "Token #{GATE_ID}" },
+      body: {"access_token" => "#{card}" }, timeout: timeout_in_seconds
+    )
 
     ending = Process.clock_gettime(Process::CLOCK_MONOTONIC)
     elapsed = ending - starting
     puts "TIME ELAPSED: #{elapsed}"
 
-    # TEMPORARY FORCE TO FALSE
-    return false
+    puts response
+    puts response.code
+    
+    if response.code == 200
+      # check to see if returned JSON includes the card we're looking for, return true or false
+      return true # TEMPORARY FORCE TO TRUE
 
-  else
-    puts "ERROR!"
-  end  
+    else
+      puts "ERROR! Non-200 response code from server."
+      puts "Response code: #{response.code}"
+      puts "Assume access attempt is valid at this point."
+      return true
+    end
+  
+  rescue Net::ReadTimeout => error
+    puts "Timeout (#{timeout_in_seconds} sec) attempting to verify if contractor is currently on site."
+    puts "Assume access attempt is valid at this point."
+    return true
+  end
+
   
 end  
 
@@ -333,17 +349,21 @@ def verify_card_access(card, access_list, direction)
 
     if direction == "in"
       
-      if BADGE_OUT_BEFORE_BADGE_IN # set in config.rb
+      if ANTI-PASSBACK # set in config.rb
         
         @log.debug "Checking to see if contractor is already marked as on site..."
         # contractor has access to site;
         # check to see if they are currently on site or not
-        on_site = is_contractor_on_site(encrypted_card)
+        on_site = is_contractor_on_site(card)
         
         if on_site == true
           @log.debug "Contractor is already marked as on site!"
-        else
+        elsif on_site == false
           @log.debug "Contractor is not marked as on site."
+        elsif on_site == nil
+          @log.debug "Unable to determine if contractor is marked as on site or not."
+          @log.debug "Assuming contractor is NOT already on site to minimise site access issues."
+          on_site = false
         end
         
       else
@@ -351,8 +371,9 @@ def verify_card_access(card, access_list, direction)
       end
     
       if not on_site
-        # contractor is not currently on site, or we're
-        # not checking BADGE_OUT_BEFORE_BADGE IN; allow them in!
+        # contractor is not currently on site, or
+        # we couldn't determine if they were on site or not, or
+        # we're not checking BADGE_OUT_BEFORE_BADGE IN; allow them in!
         access_granted(encrypted_card, direction)
         log_access_granted(contractor["contractor_id"], card, direction)
       else

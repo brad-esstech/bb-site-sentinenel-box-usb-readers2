@@ -27,7 +27,7 @@ EGRESS_CARD_READER_ESN = ""
 # User can only badge in if already badged out?
 # -----------------------------------------------
 
-BADGE_OUT_BEFORE_BADGE_IN = true
+ANTI-PASSBACK = true
 
 # -----------------------------------------------
 # Bugsnag settings
