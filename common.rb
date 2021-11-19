@@ -294,22 +294,11 @@ def log_access_denied(card, direction)
   AccessDeniedWorker.perform_async(card, direction, Time.now, GATE_ID)
 end
 
-
-
-
-
-
-
-
-
 def is_contractor_on_site(card)
   
   on_site_report_url = "#{API_BASE}/gates/reports/on_site"
 
   begin
-    
-    temp_timeout = 0.2
-    
     @log.debug "Timeout: #{ANTI_PASSBACK_SERVER_QUERY_TIMEOUT} seconds"
     starting = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 
@@ -320,7 +309,7 @@ def is_contractor_on_site(card)
         "charset" => "utf-8",
         "Authorization" => "Token #{GATE_ID}"
       },
-      timeout: temp_timeout
+      timeout: ANTI_PASSBACK_SERVER_QUERY_TIMEOUT
     })
 
     ending = Process.clock_gettime(Process::CLOCK_MONOTONIC)
@@ -350,15 +339,6 @@ def is_contractor_on_site(card)
     return nil
   end
 end
-
-
-
-
-
-
-
-
-
 
 def verify_card_access(card, access_list, direction)
   puts "VERIFYING..."
