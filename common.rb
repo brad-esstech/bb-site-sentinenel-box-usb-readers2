@@ -305,6 +305,7 @@ end
 def is_contractor_on_site(card)
   
   on_site_report_url = "#{API_BASE}/gates/reports/on_site"
+  puts on_site_report_url
 
   begin
     starting = Process.clock_gettime(Process::CLOCK_MONOTONIC)
