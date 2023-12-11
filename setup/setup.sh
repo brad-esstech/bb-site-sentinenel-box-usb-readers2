@@ -47,3 +47,18 @@ echo "Setting up monit..."
 sudo cp ~/site-sentinel-box-usb-readers/setup/monitrc /etc/monit/monitrc
 sudo chmod 0700 /etc/monit/monitrc
 sudo service monit restart
+
+echo "Setting up Papertrail..."
+cd ~/
+wget -qO - --header="X-Papertrail-Token: 38vRUorKt0nhgjbmiaRJ" https://papertrailapp.com/destinations/37385845/setup.sh | sudo bash
+wget https://github.com/papertrail/remote_syslog2/releases/download/v0.20/remote_syslog_linux_armhf.tar.gz
+tar xzf ./remote_syslog*.tar.gz
+cd remote_syslog
+sudo cp ./remote_syslog /usr/local/bin
+sleep 1
+cd ~/
+rm remote_syslog_linux_armhf.tar*
+rm -rf remote_syslog
+sudo cp ~/site-sentinel-box-for-gatemate-usb-readers/setup/log_files.yml /etc/log_files.yml
+sudo systemctl enable remote_syslog.service
+sudo systemctl start remote_syslog.service
