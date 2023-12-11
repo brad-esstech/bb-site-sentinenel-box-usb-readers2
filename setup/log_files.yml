@@ -2,8 +2,8 @@ files:
   - /home/ubuntu/site-sentinel-box-usb-readers/log/ingress.txt
   - /home/ubuntu/site-sentinel-box-usb-readers/log/egress.txt
 destination:
-  host: logs2.papertrailapp.com
-  port: 49171
+  host: logs.papertrailapp.com
+  port: 31901
   protocol: tls
 exclude_patterns:
   - don't log on me
