@@ -30,7 +30,7 @@ sudo chmod og+rwx /dev/gpio*
 
 echo "Allow access to readers..."
 sudo cp ~/site-sentinel-box-usb-readers/setup/rfideas.rules /etc/udev/rules.d/rfideas.rules
-udevadm trigger
+sudo udevadm trigger
 
 echo "Setting up services..."
 sudo cp ~/site-sentinel-box-usb-readers/setup/reader_ingress.service /etc/systemd/system/reader_ingress.service
