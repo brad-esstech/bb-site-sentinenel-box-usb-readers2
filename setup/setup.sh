@@ -1,5 +1,14 @@
 #!/bin/bash
 
+echo "Checking Ubuntu version..."
+lsb_release=$(lsb_release -rs)
+
+if [[ ${lsb_release} != "22.04" ]]; then
+  echo "ERROR: This script is designed for Ubuntu 22.04 Jammy Jellyfish. You're running ${lsb_release}."
+  exit
+fi
+echo "version is OK (${lsb_release}). Continuing."
+
 echo "Upgrading all the things..."
 sudo apt-get -y update && sudo DEBIAN_FRONTEND=noninteractive apt-get -y upgrade
 
