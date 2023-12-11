@@ -59,6 +59,7 @@ sleep 1
 cd ~/
 rm remote_syslog_linux_armhf.tar*
 rm -rf remote_syslog
-sudo cp ~/site-sentinel-box-for-gatemate-usb-readers/setup/log_files.yml /etc/log_files.yml
+sudo cp ~/site-sentinel-box-usb-readers/setup/log_files.yml /etc/log_files.yml
+sudo cp ~/site-sentinel-box-usb-readers/setup/remote_syslog.service /etc/systemd/system/remote_syslog.service
 sudo systemctl enable remote_syslog.service
 sudo systemctl start remote_syslog.service
